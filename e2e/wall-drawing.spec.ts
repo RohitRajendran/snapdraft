@@ -131,6 +131,42 @@ test.describe('Wall drawing', () => {
     }
   });
 
+  test('mobile Done keeps a length still in the field', async ({ page }) => {
+    const originalViewport = page.viewportSize();
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.reload();
+      await dismissHelp(page);
+
+      await page.getByTestId('tool-wall-group').click();
+      const canvas = page.getByTestId('drawing-canvas');
+      await canvas.click({ position: { x: 40, y: 40 } });
+      await canvas.click({ position: { x: 120, y: 40 } });
+
+      // Type a length and go straight to Done, without pressing Enter.
+      await page.getByTestId('mobile-wall-length').click();
+      const dimInput = page.getByTestId('dim-input');
+      await dimInput.fill('ten');
+      await page.getByTestId('mobile-wall-done').click();
+      await expect(page.getByTestId('mobile-wall-controls')).toBeVisible();
+      await expect(dimInput).toHaveAttribute('aria-invalid', 'true');
+
+      await dimInput.fill("5'");
+      await page.getByTestId('mobile-wall-done').click();
+      await expect(page.getByTestId('mobile-wall-controls')).not.toBeVisible();
+
+      const elements = await getActivePlanElements(page);
+      const walls = elements.filter((element: { type: string }) => element.type === 'wall');
+      expect(walls).toHaveLength(1);
+      expect(walls[0].points[0].x).toBeCloseTo(1);
+      expect(walls[0].points[1].x).toBeCloseTo(6);
+    } finally {
+      if (originalViewport) {
+        await page.setViewportSize(originalViewport);
+      }
+    }
+  });
+
   test('mobile wall cancel removes the latest segment and exits drawing', async ({ page }) => {
     const originalViewport = page.viewportSize();
     try {
