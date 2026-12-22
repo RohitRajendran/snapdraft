@@ -1688,6 +1688,7 @@ export function DrawingCanvas() {
           className={`${styles.dimInput} ${dimInputError ? styles.dimInputError : styles.dimInputOk}`}
           type="text"
           value={dimInput}
+          aria-invalid={dimInputError}
           placeholder={
             ghostLengthFt != null && ghostLengthFt > 0.05
               ? formatDimension(ghostLengthFt, unit)
@@ -1748,6 +1749,17 @@ export function DrawingCanvas() {
             type="button"
             className={styles.mobileWallButton}
             onClick={() => {
+              // A length still in the field is applied first, as if Enter were pressed, so
+              // typing a length and tapping Done keeps it. One that doesn't parse leaves the
+              // chain open to fix it.
+              if (mobileDimInputOpen && dimInput.trim() !== '') {
+                const ft = parseDimension(dimInput, unit);
+                if (ft == null || ft <= 0) {
+                  setDimInputError(true);
+                  return;
+                }
+                commitWallAtTypedLength(ft);
+              }
               endChain();
               resetWallInputUi();
               dimInputRef.current?.blur();
