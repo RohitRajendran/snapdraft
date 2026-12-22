@@ -4,6 +4,12 @@ What's changed in the SnapDraft web app at [snapdraftapp.com](https://snapdrafta
 
 New entries are added automatically when a pull request merges. See [how the changelog works](CONTRIBUTING.md#changelog).
 
+## 2026.12.22 ([#23](https://github.com/RohitRajendran/snapdraft/pull/23))
+
+### Fixed
+
+- Tapping Done after typing a wall length now keeps that length instead of dropping it.
+
 ## 2026.11.03.2 ([#20](https://github.com/RohitRajendran/snapdraft/pull/20))
 
 ### Improved
