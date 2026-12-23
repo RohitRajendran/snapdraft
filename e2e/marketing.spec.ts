@@ -18,6 +18,28 @@ test.describe('marketing home page', () => {
     });
   });
 
+  test("links to the App Store with Apple's badge", async ({ page }) => {
+    const store = 'https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930';
+    await page.goto(HOME);
+    for (const id of ['app-store-link', 'app-store-link-everywhere', 'app-store-link-cta']) {
+      const link = page.getByTestId(id);
+      await expect(link).toHaveAttribute('href', store);
+      const badge = link.getByRole('img', { name: 'Download on the App Store' });
+      await expect(badge).toBeVisible();
+      // Apple asks for at least 40 points of height on screen.
+      expect((await badge.boundingBox())!.height).toBeGreaterThanOrEqual(40);
+      expect(await badge.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    }
+    await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
+      'content',
+      'app-id=6830007930',
+    );
+    const data = JSON.parse(
+      (await page.locator('script[type="application/ld+json"]').first().textContent())!,
+    );
+    expect(data.sameAs).toBe(store);
+  });
+
   test('renders all three app mockups', async ({ page }) => {
     await page.goto(HOME);
 
