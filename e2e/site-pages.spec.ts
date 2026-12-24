@@ -22,6 +22,10 @@ test.describe('privacy and support pages', () => {
     await expect(page).toHaveTitle('Support · SnapDraft');
     await expect(page.getByRole('heading', { level: 1, name: 'Support' })).toBeVisible();
     await expect(page.getByTestId('support-contact')).toHaveAttribute('href', /^mailto:rohit@hummingbirdtech\.xyz/);
+    await expect(page.getByTestId('support-app-store')).toHaveAttribute(
+      'href',
+      'https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930',
+    );
     await expect(page.getByText('© 2026 Hummingbird Tech, LLC')).toBeVisible();
     for (const question of ['Where are my plans saved?', 'How do I share a plan?', 'How do I add doors and windows?']) {
       await expect(page.getByRole('heading', { level: 3, name: question })).toBeVisible();

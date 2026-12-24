@@ -5,17 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SnapDraft: Sketch Floor Plans in Your Browser</title>
-  <meta name="description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, right in your browser. No account needed." />
+  <meta name="description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, in your browser or on iPhone and iPad. No account needed." />
   <link rel="canonical" id="canonical-link" href="" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="SnapDraft: Sketch Floor Plans in Your Browser" />
-  <meta property="og:description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, right in your browser. No account needed." />
+  <meta property="og:description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, in your browser or on iPhone and iPad. No account needed." />
   <meta property="og:image" content="/og-image.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SnapDraft: Sketch Floor Plans in Your Browser" />
-  <meta name="twitter:description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, right in your browser. No account needed." />
+  <meta name="twitter:description" content="Free, offline-first floor plan sketching. Draw walls, place doors, arrange furniture, in your browser or on iPhone and iPad. No account needed." />
   <meta name="twitter:image" content="/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#f5f0e8" />
+  <meta name="apple-itunes-app" content="app-id=6830007930" />
 
   <script type="application/ld+json">
   {
@@ -33,8 +34,9 @@
     "@type": "SoftwareApplication",
     "name": "SnapDraft",
     "applicationCategory": "DesignApplication",
-    "operatingSystem": "Web",
-    "description": "Browser-based floor plan sketching tool. No account needed.",
+    "operatingSystem": "Web, iOS, iPadOS",
+    "description": "Floor plan sketching in the browser and on iPhone and iPad. No account needed.",
+    "sameAs": "https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": { "@type": "Organization", "name": "Hummingbird Tech, LLC" },
     "_note": "thanks for reading the source. the app is at /"
@@ -324,6 +326,23 @@
     }
 
     .hero-ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+    /* Apple's "Download on the App Store" badge, used as supplied. */
+    .store-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-4);
+      font-size: var(--text-label-size);
+      color: var(--ink-light);
+      letter-spacing: 0.03em;
+    }
+    .store-badge { display: inline-block; line-height: 0; border-radius: 8px; }
+    .store-badge img { height: 44px; width: auto; display: block; }
+    .store-badge:focus-visible { outline: 2px solid var(--blueprint); outline-offset: 3px; }
+    #cta .store-row { justify-content: center; margin-top: var(--space-5); color: rgba(var(--bg-rgb),0.68); }
+    #cta .store-badge:focus-visible { outline-color: var(--bg); }
 
     .hero-svg-wrapper {
       background: rgba(255,255,255,0.5);
@@ -1075,6 +1094,10 @@
           <a href="/app" class="btn-primary">Start Drawing →</a>
           <a href="#how" class="btn-secondary">See How It Works</a>
         </div>
+        <div class="store-row">
+          <a href="https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930" class="store-badge" data-testid="app-store-link"><img src="/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
+          <span>Also on iPhone and iPad.</span>
+        </div>
       </div>
 
       <div class="hero-svg-wrapper" id="hero-svg-wrapper">
@@ -1684,6 +1707,10 @@
         <div class="reveal">
           <h2 class="section-heading" id="everywhere-heading">Your browser<br>is the app.</h2>
           <p class="everywhere-body">No installation. No account. No catch. SnapDraft works offline after the first load. Your plans stay in your browser until you decide otherwise.</p>
+          <p class="everywhere-body">Rather have an app? SnapDraft for iPhone and iPad saves plans as files on your device, and a share link opens in either one.</p>
+          <div class="store-row">
+            <a href="https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930" class="store-badge" data-testid="app-store-link-everywhere"><img src="/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
+          </div>
         </div>
         <div class="badge-grid reveal">
           <div class="badge"><span class="badge-check">✓</span> Works offline</div>
@@ -1702,6 +1729,10 @@
         <h2 class="cta-heading" id="cta-heading">Start drawing<br>in 30 seconds.</h2>
         <p class="cta-sub">No signup. No tutorial required. Just open the app and start clicking.</p>
         <a href="/app" class="btn-primary" style="font-size:14px; padding:14px 32px;">Start Drawing →</a>
+        <div class="store-row">
+          <span>Or on iPhone and iPad:</span>
+          <a href="https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930" class="store-badge" data-testid="app-store-link-cta"><img src="/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
+        </div>
         <div class="cta-links">
           <a href="https://github.com/RohitRajendran/snapdraft" target="_blank" rel="noopener noreferrer" class="cta-link">★ Star on GitHub</a>
           <a href="mailto:rohit@hummingbirdtech.xyz?subject=SnapDraft" class="cta-link">✉ Send Feedback</a>
