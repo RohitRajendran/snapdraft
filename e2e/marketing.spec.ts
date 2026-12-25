@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { appStoreCampaign, smartBannerContent } from './helpers';
 
 /**
  * The marketing page is a standalone static file in public/. Netlify rewrites
@@ -21,9 +22,14 @@ test.describe('marketing home page', () => {
   test("links to the App Store with Apple's badge", async ({ page }) => {
     const store = 'https://apps.apple.com/us/app/snapdraft-floor-plans/id6830007930';
     await page.goto(HOME);
-    for (const id of ['app-store-link', 'app-store-link-everywhere', 'app-store-link-cta']) {
+    const links = {
+      'app-store-link': 'site-hero',
+      'app-store-link-everywhere': 'site-everywhere',
+      'app-store-link-cta': 'site-cta',
+    };
+    for (const [id, campaign] of Object.entries(links)) {
       const link = page.getByTestId(id);
-      await expect(link).toHaveAttribute('href', store);
+      await expect(link).toHaveAttribute('href', appStoreCampaign(campaign));
       const badge = link.getByRole('img', { name: 'Download on the App Store' });
       await expect(badge).toBeVisible();
       // Apple asks for at least 40 points of height on screen.
@@ -32,7 +38,7 @@ test.describe('marketing home page', () => {
     }
     await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
       'content',
-      'app-id=6830007930',
+      smartBannerContent('site-banner'),
     );
     const data = JSON.parse(
       (await page.locator('script[type="application/ld+json"]').first().textContent())!,

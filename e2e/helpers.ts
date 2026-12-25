@@ -360,3 +360,15 @@ export async function simulateTwist(
     { midX, midY, radius, endAngle, steps },
   );
 }
+
+/**
+ * An App Store campaign link. pt is SnapDraft's App Store Connect provider token; ct names where the
+ * link sits, so App Analytics can count downloads by source.
+ */
+export const APP_STORE_PROVIDER_TOKEN = '122896198';
+export function appStoreCampaign(ct: string): string {
+  return `https://apps.apple.com/app/apple-store/id6830007930?pt=${APP_STORE_PROVIDER_TOKEN}&ct=${ct}&mt=8`;
+}
+export function smartBannerContent(ct: string): string {
+  return `app-id=6830007930, affiliate-data=pt=${APP_STORE_PROVIDER_TOKEN}&ct=${ct}`;
+}

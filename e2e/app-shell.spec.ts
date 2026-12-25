@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { setup, dismissHelp } from './helpers';
+import { setup, dismissHelp, smartBannerContent } from './helpers';
 
 test.describe('App shell', () => {
   test.beforeEach(({ page }) => setup(page));
@@ -37,7 +37,7 @@ test.describe('App shell', () => {
     // The marketing page carries the same tag (marketing.spec.ts). Shared plan links open here.
     await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
       'content',
-      'app-id=6830007930',
+      smartBannerContent('web-app-banner'),
     );
   });
 
