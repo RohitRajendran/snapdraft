@@ -33,6 +33,14 @@ test.describe('App shell', () => {
     await expect(page.getByTestId('tool-redo')).toBeDisabled();
   });
 
+  test("offers the App Store app through Safari's banner", async ({ page }) => {
+    // The marketing page carries the same tag (marketing.spec.ts). Shared plan links open here.
+    await expect(page.locator('meta[name="apple-itunes-app"]')).toHaveAttribute(
+      'content',
+      'app-id=6830007930',
+    );
+  });
+
   test('scale bar shows 1 sq ft label', async ({ page }) => {
     await expect(page.getByTestId('scale-bar')).toContainText('1');
   });
