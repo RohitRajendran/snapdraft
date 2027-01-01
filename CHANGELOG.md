@@ -4,6 +4,12 @@ What's changed in the SnapDraft web app at [snapdraftapp.com](https://snapdrafta
 
 New entries are added automatically when a pull request merges. See [how the changelog works](CONTRIBUTING.md#changelog).
 
+## 2027.01.01 ([#30](https://github.com/RohitRajendran/snapdraft/pull/30))
+
+### Improved
+
+- New visitors start in feet or meters based on their browser's region setting.
+
 ## 2026.12.22 ([#23](https://github.com/RohitRajendran/snapdraft/pull/23))
 
 ### Fixed
