@@ -104,7 +104,7 @@ type Box = {
   x: number;
   y: number;
   width: number;
-  height: number;
+  length: number;
   rotation: number; // degrees
   label?: string;
   color?: string; // hex; undefined = legacy default (Blueprint Blue)
@@ -155,7 +155,7 @@ This logic lives in `src/hooks/useSnap/useSnap.ts`. Preserve that ordering unles
 - Floor plans persist on mutating store actions.
 - Undo/redo history is session-only and not persisted.
 - Corrupt or missing storage data should degrade safely to empty/default state.
-- If a change would break compatibility with existing persisted plan data, bump the plan version constant and add a migration path for older plans in `loadFloorPlans()`.
+- If a change would break compatibility with existing persisted plan data, bump `FLOORPLAN_VERSION` and add a migration step in `normalizeFloorPlan()`, which handles both saved and imported plans. Update the `needsMigration` check in `loadFloorPlans()` to match.
 - Do not ship a breaking persisted-data change without tests that cover both the legacy load path and the migrated current shape.
 
 ## Current Tooling and Behaviors
@@ -192,7 +192,7 @@ Tests are mandatory for every code change.
 |---|---|
 | Geometry, parsing, conversion, snapping helpers | Co-located spec next to the source file, for example `src/utils/geometry/geometry.test.ts` or `src/hooks/useSnap/useSnap.test.ts` |
 | Store mutations, persistence, undo/redo | Co-located spec next to the store file, for example `src/store/useFloorplanStore/useFloorplanStore.test.ts` or `src/store/useToolStore/useToolStore.test.ts` |
-| Drawing interactions, keyboard handling, cancel flows, selection, mobile UI behavior | `e2e/floorplan.spec.ts` or a new `e2e/*.spec.ts` |
+| Drawing interactions, keyboard handling, cancel flows, selection, mobile UI behavior | The matching feature spec, for example `e2e/wall-drawing.spec.ts`, or a new `e2e/*.spec.ts` |
 
 ### Unit test expectations
 
@@ -254,4 +254,4 @@ Typical verification choices:
 - Do not use `stage.getPointerPosition()` for drawing math.
 - Do not debounce persistence without a concrete performance problem and explicit need.
 - Do not introduce global CSS for component styling; prefer CSS modules, with `index.css` reserved for app-wide resets/base styles.
-- Do not change feature scope casually. Large features such as export, multi-floor support, or 3D views need explicit user direction.
+- Do not change feature scope casually. Large features such as multi-floor support or 3D views need explicit user direction.
