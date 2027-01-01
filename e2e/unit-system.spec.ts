@@ -184,3 +184,22 @@ test.describe('Unit system', () => {
     await expect(page.getByTestId('box-length-input')).toHaveValue('1 m');
   });
 });
+
+test.describe('Starting unit outside the US', () => {
+  test.use({ locale: 'en-GB' });
+
+  test('a first visit starts in metric and stays metric after a reload', async ({ page }) => {
+    await setup(page);
+    await expect(page.getByTestId('scale-bar')).toContainText('0.3 m');
+
+    await page.reload();
+    await expect(page.getByTestId('scale-bar')).toContainText('0.3 m');
+  });
+
+  test('someone who already used the app without choosing a unit keeps feet', async ({ page }) => {
+    await setup(page);
+    await page.evaluate(() => localStorage.removeItem('snapdraft_unit'));
+    await page.reload();
+    await expect(page.getByTestId('scale-bar')).toContainText('1 ft');
+  });
+});

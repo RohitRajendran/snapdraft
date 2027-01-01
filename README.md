@@ -12,7 +12,7 @@ See what's changed in the [changelog](CHANGELOG.md) or on the [Releases page](ht
 - Place boxes for furniture, fixtures, or room blocks
 - Measure distances without changing the plan
 - Edit dimensions using feet-and-inches input such as `5'6"`, `5 6`, `6"`, or `5.5` (or meters in metric mode)
-- Toggle between imperial and metric units in Preferences
+- Start in feet or meters based on your browser's region, and switch in Preferences
 - Select single or multiple elements, then move, rename, resize, or delete them
 - Undo and redo changes from the toolbar or keyboard shortcuts
 - Zoom, pan, and fit content on both desktop and touch devices
