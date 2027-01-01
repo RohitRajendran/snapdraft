@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { useToolStore } from './useToolStore';
 
 beforeEach(() => {
@@ -209,5 +209,70 @@ describe('measure tool state', () => {
     useToolStore.getState().setActiveTool('select');
     expect(useToolStore.getState().measureStart).toBeNull();
     expect(useToolStore.getState().measureEnd).toBeNull();
+  });
+});
+
+describe('starting unit', () => {
+  /** Load the store afresh, as opening the app does. */
+  async function openApp(language: string) {
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue([language]);
+    vi.resetModules();
+    return (await import('./useToolStore')).useToolStore;
+  }
+
+  beforeEach(() => localStorage.clear());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+
+  it('follows the region on a first visit and saves it', async () => {
+    expect((await openApp('en-GB')).getState().unit).toBe('metric');
+    expect(localStorage.getItem('snapdraft_unit')).toBe('metric');
+  });
+
+  it('uses navigator.language when the language list is empty', async () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('de-DE');
+    vi.spyOn(navigator, 'languages', 'get').mockReturnValue([]);
+    vi.resetModules();
+    const { useToolStore: store } = await import('./useToolStore');
+    expect(store.getState().unit).toBe('metric');
+  });
+
+  it('stays the same on later visits, even if the browser language changes', async () => {
+    await openApp('de-DE');
+    // The app writes these once it renders.
+    localStorage.setItem('snapdraft_help_seen', '1');
+    localStorage.setItem('snapdraft_floorplans', '[]');
+
+    expect((await openApp('de-DE')).getState().unit).toBe('metric');
+    expect((await openApp('en-US')).getState().unit).toBe('metric');
+  });
+
+  it.each(['snapdraft_floorplans', 'snapdraft_help_seen'])(
+    'keeps feet for someone with %s but no saved unit',
+    async (key) => {
+      localStorage.setItem(key, '1');
+      expect((await openApp('de-DE')).getState().unit).toBe('imperial');
+    },
+  );
+
+  it('keeps a unit the person chose', async () => {
+    (await openApp('de-DE')).getState().setUnit('imperial');
+    expect((await openApp('de-DE')).getState().unit).toBe('imperial');
+  });
+
+  it('falls back to feet when storage cannot be read', async () => {
+    vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
+      throw new Error('denied');
+    });
+    expect((await openApp('de-DE')).getState().unit).toBe('imperial');
+  });
+
+  it('still follows the region when storage cannot be written', async () => {
+    vi.spyOn(localStorage, 'setItem').mockImplementation(() => {
+      throw new Error('full');
+    });
+    expect((await openApp('de-DE')).getState().unit).toBe('metric');
   });
 });

@@ -177,6 +177,7 @@ This logic lives in `src/hooks/useSnap/useSnap.ts`. Preserve that ordering unles
 ### App behaviors worth preserving
 
 - On first load with no saved plans, `App.tsx` creates a default "Bedroom" plan with sample content.
+- On a first visit the unit comes from the region in the browser's language setting, read locally (US and Liberia use feet, everywhere else metric), and is saved. People who used the app before without choosing a unit keep feet.
 - If the active plan already has content on mount, the canvas fits content and switches to select mode.
 - `Escape` cancels transient UI state: wall chain, selection, measurement state, and inline dimension entry.
 - Undo/redo is available from the toolbar and keyboard shortcuts.

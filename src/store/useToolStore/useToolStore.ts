@@ -1,14 +1,25 @@
 import { create } from 'zustand';
 import type { ToolType, Point, UnitSystem } from '../../types';
+import { pickInitialUnit } from '../../utils/units/initialUnit';
 
 const UNIT_KEY = 'snapdraft_unit';
 
+// Every earlier visit left at least one of these. On a first visit they're written only once
+// the app renders, which is after this store loads.
+const PRIOR_USE_KEYS = ['snapdraft_floorplans', 'snapdraft_help_seen'];
+
 function loadUnit(): UnitSystem {
+  let unit: UnitSystem = 'imperial';
   try {
-    return localStorage.getItem(UNIT_KEY) === 'metric' ? 'metric' : 'imperial';
+    const stored = localStorage.getItem(UNIT_KEY);
+    const hasUsedApp = PRIOR_USE_KEYS.some((key) => localStorage.getItem(key) !== null);
+    unit = pickInitialUnit(stored, hasUsedApp, navigator.languages?.[0] ?? navigator.language);
+    // Save the pick so the next visit isn't mistaken for prior use in feet.
+    if (stored !== unit) localStorage.setItem(UNIT_KEY, unit);
   } catch {
-    return 'imperial';
+    /* storage unavailable */
   }
+  return unit;
 }
 
 type ToolStore = {
