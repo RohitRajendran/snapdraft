@@ -11,6 +11,7 @@ test.describe('privacy and support pages', () => {
     await expect(page).toHaveTitle('Privacy Policy · SnapDraft');
     await expect(page.getByRole('heading', { level: 1, name: 'Privacy Policy' })).toBeVisible();
     await expect(page.getByTestId('privacy-native')).toContainText('does not collect any data');
+    await expect(page.getByTestId('privacy-siri')).toContainText("We don't receive any of it");
     await expect(page.getByTestId('privacy-links')).toContainText('contains the plan itself');
     await expect(page.getByTestId('privacy-contact')).toHaveAttribute('href', /^mailto:rohit@hummingbirdtech\.xyz/);
     await expect(page.getByText('SnapDraft is made by Hummingbird Tech, LLC')).toBeVisible();
